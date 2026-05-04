@@ -1,0 +1,80 @@
+# Starship prompt config
+# Docs: https://starship.rs/config/
+
+# Timeout for commands that starship runs (ms)
+command_timeout = 500
+
+# Newline between prompts
+add_newline = true
+
+# ── Prompt format ────────────────────────────────────────
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$nodejs\
+$python\
+$rust\
+$gcloud\
+$jobs\
+$cmd_duration\
+$line_break\
+$character"""
+
+[username]
+show_always = true
+format = "[$user]($style)@"
+style_user = "bold green"
+
+[hostname]
+ssh_only = false
+format = "[$hostname]($style) -> "
+style = "bold green"
+
+[jobs]
+symbol = "✦ "
+threshold = 1
+format = "[$symbol$number]($style) "
+style = "bold cyan"
+
+[gcloud]
+format = "on [$symbol($project)]($style) "
+symbol = "☁️ "
+style = "bold cyan"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[directory]
+truncation_length = 4
+truncate_to_repo = true
+style = "bold blue"
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+format = "| [$branch]($style) "
+style = "bold magenta"
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = "bold red"
+
+[cmd_duration]
+min_time = 2_000
+format = "took [$duration]($style) "
+style = "bold yellow"
+
+[nodejs]
+format = "via [$symbol($version)]($style) "
+symbol = " "
+
+[python]
+format = "via [$symbol($version)]($style) "
+symbol = " "
+
+[rust]
+format = "via [$symbol($version)]($style) "
+symbol = " "
